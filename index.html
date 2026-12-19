@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intertu Christmas Dance Challenge 2026 – Nhảy cùng Green Christmas</title>
+  <meta name="claude:search" content="Landing page cuộc thi nhảy Christmas Dance Challenge 2026 của Intertu Education: thể lệ ba bước, bảng tính điểm có máy tính thử, hai giải thưởng, nhạc Green Christmas, video hướng dẫn nhảy, đếm ngược hạn nộp bài và biểu mẫu nộp link video. Giao diện xanh lá và vàng Giáng Sinh." />
+  <meta name="description" content="Tham gia Intertu Christmas Dance Challenge 2026: nhảy theo ca khúc Green Christmas, đăng TikTok, Facebook hoặc Instagram trước 23h59 ngày 25/12/2026 (chốt điểm 23h59 ngày 28/12/2026) để rinh quà Giáng Sinh hấp dẫn." />
+  <meta name="theme-color" content="#1A331E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/tw.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" defer></script>
+  <script src="config.js"></script>
+
+  <style>
+    html { font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif; background-color: #1A331E; color: #FFFFFF; }
+    h1, h2, h3, .font-display { font-family: "Baloo 2", cursive, system-ui, sans-serif; }
+    .title-3d-christmas {
+      font-family: "Baloo 2", cursive, system-ui, sans-serif;
+      font-weight: 800;
+      color: #FFF4CC;
+      -webkit-text-stroke: 2px #102614;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 #E0A100, 0 4px 0 #B37D00, 0 6px 0 #102614, 0 8px 18px rgba(0, 0, 0, 0.55);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #FFD966 0%, #F2B705 55%, #E0A100 100%);
+      color: #1A331E;
+      box-shadow: 0 4px 0 #9E6E00, 0 8px 20px rgba(242, 183, 5, 0.28);
+      transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    }
+    .btn-gold:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 5px 0 #9E6E00, 0 12px 26px rgba(242, 183, 5, 0.38); }
+    .btn-gold:active { transform: translateY(2px); box-shadow: 0 2px 0 #9E6E00, 0 4px 12px rgba(242, 183, 5, 0.24); }
+    .card-cream {
+      background-color: #FFF4CC;
+      color: #1A331E;
+      border: 2px solid #F2B705;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(8, 22, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .hidden-panel { display: none !important; }
+    /* ===== Lớp hiệu ứng lễ hội ===== */
+    :root { --red:#D7263D; --gold:#F2B705; --gold2:#FFD966; --cream:#FFF4CC; --pine:#1A331E; --mint:#1FC77A; }
+    body { overflow-x: hidden; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+    /* Dây đèn dưới thanh menu */
+    .lights { position: absolute; left: 0; right: 0; bottom: -14px; height: 18px; display: flex; justify-content: space-around; pointer-events: none; }
+    .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-bottom: 2px solid #0d1f10; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+    .lights i { position: relative; top: 6px; width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: twinkle 1.6s ease-in-out infinite; animation-delay: var(--d); }
+    .lights i::before { content: ""; position: absolute; top: -4px; left: 2px; width: 5px; height: 5px; background: #2c3b2e; border-radius: 2px; }
+    @keyframes twinkle { 0%,100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .35; filter: brightness(.7); box-shadow: 0 0 2px 0 var(--c); } }
+    /* Hero */
+    .hero-glow { position: absolute; inset: -20% -10% auto -10%; height: 140%; background: radial-gradient(40% 35% at 75% 40%, rgba(242,183,5,.22), transparent 70%), radial-gradient(30% 30% at 15% 20%, rgba(215,38,61,.18), transparent 70%), radial-gradient(35% 30% at 30% 85%, rgba(31,199,122,.16), transparent 70%); pointer-events: none; }
+    .title-shine { background: linear-gradient(100deg, #FFF4CC 0%, #FFF4CC 38%, #FFFFFF 46%, #FFD966 50%, #FFF4CC 58%, #FFF4CC 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 0; text-shadow: none; filter: drop-shadow(0 2px 0 #E0A100) drop-shadow(0 3px 0 #9E6E00) drop-shadow(0 4px 0 #102614) drop-shadow(0 10px 14px rgba(0,0,0,.45)); animation: shine 4.5s linear infinite; }
+    @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+    .title-3d-christmas .yr { display: inline-block; color: var(--red); -webkit-text-fill-color: var(--red); -webkit-text-stroke: 2px #fff4cc; text-shadow: 0 3px 0 #7d1020, 0 6px 14px rgba(0,0,0,.5); transform: rotate(-4deg); animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+    .live-pill { display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 0 0 rgba(255,77,94,.7); animation: ping 1.4s ease-out infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,77,94,.7); } 100% { box-shadow: 0 0 0 10px rgba(255,77,94,0); } }
+    @keyframes swing { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+    .sparkle { position: absolute; pointer-events: none; animation: spark 2.2s ease-in-out infinite; }
+    @keyframes spark { 0%,100% { transform: scale(.5) rotate(0); opacity: .2; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+    .hero-frame { position: relative; isolation: isolate; animation: floaty 5s ease-in-out infinite; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-10px) rotate(.6deg); } }
+    .hero-frame::before { content: ""; position: absolute; inset: -6px; border-radius: 30px; background: conic-gradient(from var(--a,0deg), #F2B705, #D7263D, #1FC77A, #FFD966, #F2B705); animation: spin 6s linear infinite; z-index: -1; filter: blur(1px); }
+    @property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    @keyframes spin { to { --a: 360deg; } }
+    .sticker { position: absolute; z-index: 3; border-radius: 999px; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; line-height: 1.05; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+    .sticker-gift { right: -10px; top: -14px; width: 96px; height: 96px; display: grid; place-items: center; background: var(--red); color: #fff; border: 3px dashed #FFD966; transform: rotate(10deg); animation: wiggle 2.6s ease-in-out infinite; font-size: 14px; }
+    .sticker-gift b { display: block; font-size: 22px; color: #FFD966; }
+    @keyframes wiggle { 0%,100% { transform: rotate(10deg) scale(1); } 50% { transform: rotate(-6deg) scale(1.06); } }
+    /* Đếm ngược */
+    .cd-box { position: relative; overflow: hidden; background: linear-gradient(180deg, #24482b, #14291a) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.25); }
+    .cd-box::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.35); }
+    .tick { animation: tick .45s ease; }
+    @keyframes tick { 0% { transform: translateY(-35%); opacity: .2; } 100% { transform: none; opacity: 1; } }
+    .cd-wrap { box-shadow: 0 0 0 1px rgba(242,183,5,.35), 0 0 30px rgba(242,183,5,.15); }
+    /* Dải chữ chạy */
+    .ribbon { position: relative; z-index: 5; background: repeating-linear-gradient(-45deg, #D7263D 0 18px, #b81d31 18px 36px); border-block: 3px solid #FFD966; overflow: hidden; transform: rotate(-1.2deg); margin: -10px -12px 0; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+    .ribbon-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    .ribbon-track span { padding: 12px 22px; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 18px; color: #fff; white-space: nowrap; letter-spacing: .3px; }
+    .ribbon-track span em { font-style: normal; color: #FFD966; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    /* Tiêu đề khối + vạch kẹo gậy */
+    main > section { position: relative; }
+    main > section[id]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 6px; background: repeating-linear-gradient(90deg, #D7263D 0 22px, #FFF4CC 22px 44px, #1FC77A 44px 66px, #FFF4CC 66px 88px); opacity: .9; }
+    .h2-deco { display: inline-flex; align-items: center; gap: 10px; }
+    .h2-deco::before, .h2-deco::after { content: ""; width: 26px; height: 26px; flex: none; background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F2B705' d='M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 8.7l7.1-.6z'/%3E%3C/svg%3E"); animation: spark 2.6s ease-in-out infinite; }
+    .h2-deco::after { animation-delay: 1.3s; }
+    .h2-deco::before, .h2-deco::after { display: none; }
+    .text-center .h2-deco::before, .text-center .h2-deco::after { display: block; }
+    /* Thẻ */
+    .card-cream, #rules-accordion > div, #faq .space-y-3 > div { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-cream:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 18px 36px rgba(8,22,11,.42), 0 0 0 3px rgba(242,183,5,.35); }
+    .prize-first { position: relative; isolation: isolate; animation: floaty 4.5s ease-in-out infinite; }
+    .prize-first::before { content: ""; position: absolute; inset: -5px; border-radius: 28px; background: conic-gradient(from var(--a,0deg), #FFD966, #D7263D, #FFD966, #1FC77A, #FFD966); animation: spin 5s linear infinite; z-index: -1; }
+    .prize-first::after { content: ""; position: absolute; inset: 0; border-radius: 24px; background: inherit; z-index: -1; }
+    .medal { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 24px; color: #1A331E; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.3); z-index: 2; }
+    .medal-1 { background: radial-gradient(circle at 35% 30%, #FFF2B0, #F2B705 60%, #B37D00); }
+    .medal-2 { background: radial-gradient(circle at 35% 30%, #ffffff, #c9d2d6 60%, #8a979c); }
+    /* Hiện dần khi cuộn */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    /* Nút */
+    .btn-gold { position: relative; overflow: hidden; }
+    .btn-gold::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg); animation: sweep 3.2s ease-in-out infinite; }
+    @keyframes sweep { 0%,60% { left: -60%; } 100% { left: 130%; } }
+    .cta-dance span { display: inline-block; animation: bounce 1s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    /* Nút bật nhạc nổi */
+    #music-fab { position: fixed; right: 16px; bottom: 16px; z-index: 55; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px 0 8px; border-radius: 999px; background: #D7263D; color: #fff; border: 3px solid #FFD966; font-family: "Baloo 2", system-ui, sans-serif; font-weight: 800; font-size: 15px; box-shadow: 0 10px 26px rgba(0,0,0,.4); cursor: pointer; }
+    #music-fab .disc { width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle, #FFD966 0 18%, #1A331E 19% 30%, #2d5236 31% 100%); border: 2px solid #FFD966; }
+    #music-fab.playing .disc { animation: spinR 2.4s linear infinite; }
+    @keyframes spinR { to { transform: rotate(360deg); } }
+    #music-fab .bars { display: none; gap: 2px; align-items: flex-end; height: 16px; }
+    #music-fab.playing .bars { display: inline-flex; }
+    #music-fab .bars i { width: 3px; background: #FFD966; border-radius: 2px; animation: eq .8s ease-in-out infinite; }
+    #music-fab .bars i:nth-child(2) { animation-delay: .2s; } #music-fab .bars i:nth-child(3) { animation-delay: .4s; }
+    @keyframes eq { 0%,100% { height: 4px; } 50% { height: 16px; } }
+    @media (max-width: 640px) { .sticker-gift { width: 78px; height: 78px; font-size: 12px; right: -4px; } .sticker-gift b { font-size: 18px; } .ribbon-track span { font-size: 15px; padding: 10px 16px; } #music-fab .label { display: none; } #music-fab { padding: 0 8px; } }
+    /* ===== Tông theo key visual + điện thoại ===== */
+    html, body { overflow-x: clip; }
+    .hero-title { font-size: clamp(38px, 10.5vw, 58px); }
+    @media (min-width: 640px) { .tag-ribbon { white-space: nowrap; font-size: 17px; } }
+    .hero-glow { background: radial-gradient(45% 38% at 72% 42%, rgba(242,183,5,.24), transparent 70%), radial-gradient(35% 30% at 18% 18%, rgba(255,217,102,.14), transparent 70%), radial-gradient(40% 30% at 30% 90%, rgba(31,199,122,.12), transparent 70%) !important; }
+    .spots { position: absolute; inset: 0 0 auto 0; height: 100%; pointer-events: none; overflow: hidden; }
+    .spots i { position: absolute; top: -10px; width: 22vw; max-width: 260px; height: 90%; transform-origin: 50% 0; translate: -50% 0; background: linear-gradient(180deg, rgba(255,226,140,.24), rgba(255,226,140,.05) 60%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); filter: blur(2px); animation: sweepSpot 8s ease-in-out infinite; }
+    .spots i::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: 18px; height: 10px; border-radius: 0 0 6px 6px; background: #FFE8A0; box-shadow: 0 0 18px 6px rgba(255,217,102,.7); }
+    @keyframes sweepSpot { 0%,100% { rotate: -9deg; } 50% { rotate: 9deg; } }
+    .title-3d-christmas .yr { position: relative; display: inline-block; margin-left: .12em; padding: .06em .42em .02em; vertical-align: .12em; font-size: .5em; line-height: 1.1; border-radius: 999px; color: #1A331E; -webkit-text-fill-color: #1A331E; -webkit-text-stroke: 0; text-shadow: 0 1px 0 rgba(255,255,255,.5); background: linear-gradient(180deg, #FFE680, #F2B705 55%, #E0A100); border: 3px solid #FFF4CC; box-shadow: 0 4px 0 #9E6E00, 0 8px 16px rgba(0,0,0,.35); animation: bob 2.4s ease-in-out infinite; }
+    .tag-ribbon { position: relative; display: inline-block; padding: 8px 26px; color: #FFF4CC; background: linear-gradient(180deg, #8A5A12, #6B4309); border-top: 2px solid #E0A100; border-bottom: 2px solid #E0A100; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); text-shadow: 0 2px 0 rgba(0,0,0,.35); letter-spacing: .3px; }
+    .live-dot { background: #1FC77A !important; animation-name: pingG !important; }
+    @keyframes pingG { 0% { box-shadow: 0 0 0 0 rgba(31,199,122,.7); } 100% { box-shadow: 0 0 0 10px rgba(31,199,122,0); } }
+    .hero-frame::before { background: conic-gradient(from var(--a,0deg), #F2B705, #FFF4CC, #E0A100, #1FC77A, #F2B705) !important; }
+    .sticker-gift { background: radial-gradient(circle at 35% 30%, #FFE680, #F2B705 60%, #C98F00) !important; color: #1A331E !important; border: 3px dashed #FFF4CC !important; }
+    .sticker-gift b { color: #1A331E !important; }
+    .ribbon { background: repeating-linear-gradient(-45deg, #F2B705 0 18px, #E0A100 18px 36px) !important; border-block: 3px solid #1A331E !important; margin: -10px 0 0 !important; }
+    .ribbon-track span { color: #1A331E !important; }
+    .ribbon-track span em { color: #7a2a00 !important; }
+    main > section[id]::before { height: 4px !important; background: linear-gradient(90deg, transparent, #F2B705 15%, #FFE680 50%, #F2B705 85%, transparent) !important; opacity: .75 !important; }
+    .prize-first::before { background: conic-gradient(from var(--a,0deg), #FFE680, #E0A100, #FFF4CC, #F2B705, #FFE680) !important; }
+    #music-fab { background: linear-gradient(180deg, #FFD966, #F2B705 60%, #E0A100) !important; color: #1A331E !important; border-color: #1A331E !important; }
+    #music-fab .bars i { background: #1A331E !important; }
+    /* Menu điện thoại */
+    .mobile-menu { position: absolute; left: 12px; right: 12px; top: calc(100% + 10px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-radius: 18px; background: rgba(18,37,21,.97); border: 1px solid rgba(242,183,5,.45); box-shadow: 0 18px 40px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; z-index: 45; }
+    .mobile-menu.open { opacity: 1; visibility: visible; transform: none; }
+    .mobile-menu a { display: flex; align-items: center; min-height: 46px; padding: 0 14px; border-radius: 12px; background: #1A331E; color: #FFF4CC; font-weight: 700; font-size: 15px; border: 1px solid rgba(242,183,5,.2); }
+    .mobile-menu a:active { background: #224229; color: #FFD966; }
+    @media (max-width: 640px) {
+      .lights i:nth-child(n+13) { display: none; }
+      .sticker-gift { width: 70px !important; height: 70px !important; font-size: 11px !important; right: -6px !important; top: -12px !important; }
+      .sticker-gift b { font-size: 16px !important; }
+      #music-fab { right: 12px; bottom: 12px; min-height: 46px; padding: 0 5px !important; }
+      #music-fab .disc { width: 32px; height: 32px; }
+      footer { padding-bottom: 84px !important; }
+      .spots i { width: 40vw; }
+      .cd-box .font-display { font-size: 24px; }
+    }
+    /* ===== Phong cách hiện đại, sang ===== */
+    .gold-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(242,183,5,.85) 20%, #FFE8A0 50%, rgba(242,183,5,.85) 80%, transparent); box-shadow: 0 0 14px rgba(242,183,5,.5); }
+    .ribbon { transform: none !important; background: #0F2213 !important; border-block: 1px solid rgba(242,183,5,.45) !important; box-shadow: none !important; margin: 0 !important; }
+    .ribbon-track { animation-duration: 40s !important; }
+    .ribbon-track span { color: #FFF4CC !important; font-family: "Be Vietnam Pro", system-ui, sans-serif !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: .14em; text-transform: uppercase; padding: 14px 18px !important; }
+    .ribbon-track span em { color: #FFD966 !important; }
+    .ribbon-track .sep { color: #F2B705 !important; padding: 14px 4px !important; }
+    .title-3d-christmas .yr, .sticker-gift, .hero-frame, .prize-first { animation: none !important; }
+    .hero-frame::before { animation-duration: 12s !important; opacity: .85; }
+    .prize-first::before { animation-duration: 10s !important; }
+    .sticker-gift { transform: rotate(8deg) !important; border-style: solid !important; border-width: 2px !important; }
+    .h2-deco::before, .h2-deco::after { animation: none !important; width: 18px !important; height: 18px !important; opacity: .9; }
+    .spots i { animation-duration: 14s !important; }
+    .card-cream:hover { transform: translateY(-4px) !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-[#1A331E] text-white antialiased selection:bg-[#F2B705] selection:text-[#1A331E]">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 h-16 border-b border-[#F2B705]/25 bg-[#1A331E]/95 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-[1120px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
+      <a href="#top" class="flex min-h-[44px] items-center shrink-0" aria-label="Intertu Education – về đầu trang"><img src="assets/logo-intertu-white.png" alt="Intertu Education" class="h-11 sm:h-12 w-auto" /></a>
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#FFF4CC]/90">
+        <a href="#tham-gia" class="hover:text-[#FFD966] transition-colors">Thể lệ</a>
+        <a href="#cach-tinh-diem" class="hover:text-[#FFD966] transition-colors">Tính điểm</a>
+        <a href="#giai-thuong" class="hover:text-[#FFD966] transition-colors">Giải thưởng</a>
+        <a href="#nhac-va-nhay" class="hover:text-[#FFD966] transition-colors">Nhạc &amp; nhảy</a>
+        <a href="#nop-bai" class="hover:text-[#FFD966] transition-colors">Nộp bài thi</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#nop-bai" class="btn-gold inline-flex min-h-[44px] items-center justify-center rounded-full px-4 sm:px-5 py-2 text-sm font-bold whitespace-nowrap">
+          Nộp bài ngay
+        </a>
+        <button id="menu-btn" type="button" class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#F2B705]/45 text-[#FFD966]" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu md:hidden" aria-label="Điều hướng trên điện thoại">
+      <a href="#tham-gia">Thể lệ</a><a href="#cach-tinh-diem">Tính điểm</a><a href="#giai-thuong">Giải thưởng</a><a href="#nhac-va-nhay">Nhạc &amp; nhảy</a><a href="#nop-bai">Nộp bài thi</a><a href="#faq">Hỏi đáp</a>
+    </nav>
+    <div class="gold-line" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#1A331E] via-[#214528] to-[#1A331E] pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="spots" aria-hidden="true"><i style="left:8%"></i><i style="left:36%;animation-delay:-2s"></i><i style="left:64%;animation-delay:-4s"></i><i style="left:90%;animation-delay:-1s"></i></div>
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center rounded-full border border-[#F2B705]/45 bg-[#122515]/80 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#FFD966] live-pill">
+            <span class="live-dot" aria-hidden="true"></span> <span>Đang nhận bài<span class="hidden sm:inline"> · Gửi đến 25/12 · Chốt điểm 28/12</span><span class="sm:hidden"> · Hạn 25/12</span></span>
+          </div>
+          <h1 class="title-3d-christmas hero-title leading-[1.02] tracking-tight">
+            <span class="title-shine">CHRISTMAS<br />DANCE CHALLENGE</span> <span class="yr">2026</span>
+          </h1>
+          <p class="tag-ribbon font-display text-base sm:text-xl font-extrabold">
+            NHẢY CÙNG INTERTU – RINH QUÀ GIÁNG SINH
+          </p>
+          <p class="text-sm sm:text-base text-[#FFF4CC]/90 leading-relaxed">
+            Nhân dịp Giáng Sinh 2026, Intertu Education tổ chức Christmas Dance Challenge, sân chơi dành cho các bạn học sinh khép lại kỳ học bằng những điệu nhảy thật vui tươi cùng bạn bè và lan tỏa không khí Giáng Sinh rộn ràng. Rủ hội bạn thân hoặc tự tin solo, nhảy <strong>"Green Christmas"</strong> cùng Intertu. Càng nhiều lượt thích, bình luận, chia sẻ, bạn càng gần những món quà Giáng Sinh đặc biệt.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#nhac-va-nhay" class="btn-gold inline-flex min-h-[48px] items-center justify-center rounded-full px-6 py-3 font-display text-base font-extrabold">
+              Nghe nhạc &amp; học nhảy
+            </a>
+            <a href="#nop-bai" class="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[#FFD966]/65 bg-[#122515]/70 px-6 py-3 font-display text-base font-bold text-[#FFF4CC] hover:border-[#FFD966] hover:text-[#FFD966] transition-colors">
+              Nộp link bài dự thi
+            </a>
+          </div>
+
+          <!-- Countdown -->
+          <div class="cd-wrap rounded-2xl border border-[#F2B705]/40 bg-[#122515]/85 p-4 sm:p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#FFD966]">Thời gian gửi bài còn lại</p>
+            <div id="countdown-grid" class="mt-3 grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="cd-box rounded-xl bg-[#1A331E] border border-[#F2B705]/30 py-2.5">
+                <div id="cd-days" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                <div class="text-[11px] font-semibold text-[#FFF4CC]/75">Ngày</div>
+              </div>
+              <div class="cd-box rounded-xl bg-[#1A331E] border border-[#F2B705]/30 py-2.5">
+                <div id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                <div class="text-[11px] font-semibold text-[#FFF4CC]/75">Giờ</div>
+              </div>
+              <div class="cd-box rounded-xl bg-[#1A331E] border border-[#F2B705]/30 py-2.5">
+                <div id="cd-minutes" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                <div class="text-[11px] font-semibold text-[#FFF4CC]/75">Phút</div>
+              </div>
+              <div class="cd-box rounded-xl bg-[#1A331E] border border-[#F2B705]/30 py-2.5">
+                <div id="cd-seconds" class="font-display text-2xl sm:text-3xl font-extrabold text-[#FFD966]">00</div>
+                <div class="text-[11px] font-semibold text-[#FFF4CC]/75">Giây</div>
+              </div>
+            </div>
+            <div class="mt-3 space-y-1 border-t border-white/10 pt-3 text-xs sm:text-sm text-[#FFF4CC]/90">
+              <p>Hạn gửi bài: <strong class="text-[#FFD966]">23h59 ngày 25/12/2026</strong></p>
+              <p>Hạn chốt điểm: <strong class="text-[#FFD966]">23h59 ngày 28/12/2026</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="hero-frame mx-1 sm:mx-4">
+          <div class="relative overflow-hidden rounded-3xl border-2 border-[#F2B705]/50 bg-[#122515] shadow-2xl">
+            <img
+              src="assets/hero-kv-poster-en.webp" width="1100" height="1215"
+              alt="Intertu Christmas Dance Challenge 2026 – Dance with Intertu, Unwrap your Christmas gift"
+              class="w-full h-auto object-cover"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true"><div class="ribbon-track"><span><em>#IntertuDanceChallenge</em></span><span class="sep">✦</span><span>Rinh tai nghe Sony</span><span class="sep">✦</span><span>Nhảy cùng <em>Green Christmas</em></span><span class="sep">✦</span><span>Gửi bài đến 25/12</span><span class="sep">✦</span><span>Solo hoặc nhóm</span><span class="sep">✦</span><span>TikTok · Facebook · Instagram</span><span class="sep">✦</span><span>Mỗi tương tác đều tính điểm</span><span class="sep">✦</span><span><em>#IntertuDanceChallenge</em></span><span class="sep">✦</span><span>Rinh tai nghe Sony</span><span class="sep">✦</span><span>Nhảy cùng <em>Green Christmas</em></span><span class="sep">✦</span><span>Gửi bài đến 25/12</span><span class="sep">✦</span><span>Solo hoặc nhóm</span><span class="sep">✦</span><span>TikTok · Facebook · Instagram</span><span class="sep">✦</span><span>Mỗi tương tác đều tính điểm</span><span class="sep">✦</span></div></div>
+
+    <!-- SECTION 2: 3 STEPS -->
+    <section id="tham-gia" class="scroll-mt-20 bg-[#224229] py-14 sm:py-20 border-t border-[#F2B705]/25">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFD966]">THỂ LỆ</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Ba bước tham gia cực dễ</span></h2>
+          <p class="mt-2 text-sm sm:text-base text-[#FFF4CC]/90">Chỉ cần điện thoại, một chút năng lượng Giáng Sinh và sẵn sàng tỏa sáng.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card-cream p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-[#1F7A4C]">BƯỚC 1</p>
+              <h3 class="mt-1 font-display text-2xl font-extrabold text-[#1A331E]">QUAY VIDEO</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#1A331E]/90">
+                Nhảy theo nhạc <strong>"Green Christmas"</strong> của Intertu (nhạc và hướng dẫn nhảy ở mã QR hoặc ngay trên trang này). Có thể tự sáng tác điệu nhảy trên nền nhạc bài hát.
+              </p>
+            </div>
+          </article>
+
+          <article class="card-cream p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-[#1F7A4C]">BƯỚC 2</p>
+              <h3 class="mt-1 font-display text-2xl font-extrabold text-[#1A331E]">ĐĂNG TẢI</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#1A331E]/90">
+                Đăng TikTok, Facebook hoặc Instagram cá nhân kèm <strong>#IntertuEducation #IntertuDanceChallenge #LearnSmarterNotHarder</strong>.
+              </p>
+              <p class="mt-2 text-sm font-semibold text-[#1A331E]">
+                Bài đăng được tính đủ điều kiện khi có gắn thẻ/ cộng tác với Intertu Education.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#1A331E]/15">
+              <button id="copy-hashtags-btn" type="button" class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#1A331E] px-4 py-2 text-sm font-bold text-[#FFD966] hover:bg-[#122515] transition-colors">
+                Sao chép hashtag
+              </button>
+              <p id="copy-hashtags-status" role="status" class="mt-1.5 text-center text-xs font-semibold text-[#1F7A4C] min-h-[16px]"></p>
+            </div>
+          </article>
+
+          <article class="card-cream p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-[#1F7A4C]">BƯỚC 3</p>
+              <h3 class="mt-1 font-display text-2xl font-extrabold text-[#1A331E]">KẾT QUẢ</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#1A331E]/90">
+                2 video có điểm cao nhất sẽ giành chiến thắng và nhận giải. Khuyến khích các thành viên đăng trên nhiều nền tảng (Facebook, Instagram, TikTok). Điểm số sẽ được cộng theo tổng điểm từ tất cả các nền tảng. Rủ thêm bạn bè tham gia &amp; tương tác để bứt tốc điểm số nhé!
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCORING & LIVE CALCULATOR -->
+    <section id="cach-tinh-diem" class="scroll-mt-20 bg-[#1A331E] py-14 sm:py-20 border-t border-[#F2B705]/20">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Cách tính điểm</span></h2>
+          <p class="mt-2 text-sm sm:text-base text-[#FFF4CC]/90">Mỗi lượt tương tác thật trên bài đăng công khai đều cộng trực tiếp vào tổng điểm video của bạn.</p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="rounded-2xl border border-[#F2B705]/35 bg-[#2C5234] p-5 text-center">
+            <p class="text-sm font-bold text-[#FFF4CC]">Thích</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-white">×1</p>
+          </div>
+          <div class="rounded-2xl border border-[#F2B705]/35 bg-[#2C5234] p-5 text-center">
+            <p class="text-sm font-bold text-[#FFF4CC]">Bình luận</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-white">×2</p>
+          </div>
+          <div class="rounded-2xl border-2 border-[#F2B705] bg-gradient-to-b from-[#FFD966] to-[#F2B705] p-5 text-center text-[#1A331E]">
+            <p class="text-sm font-extrabold">Chia sẻ</p>
+            <p class="mt-1 font-display text-4xl font-extrabold">×3</p>
+          </div>
+          <div class="rounded-2xl border border-[#F2B705]/35 bg-[#2C5234] p-5 text-center">
+            <p class="text-sm font-bold text-[#FFF4CC]">Lưu</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-white">×2</p>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="mt-8 card-cream p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#1A331E]">Tính thử điểm video của bạn</h3>
+              <p class="text-xs sm:text-sm text-[#1A331E]/75">Nhập số tương tác dự kiến để xem tổng điểm ngay lập tức.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="calc-sample" type="button" class="min-h-[40px] rounded-xl bg-[#1A331E] px-4 py-2 text-xs font-bold text-[#FFD966]">Dùng ví dụ mẫu</button>
+              <button id="calc-reset" type="button" class="min-h-[40px] rounded-xl border border-[#1A331E]/25 bg-white px-4 py-2 text-xs font-bold text-[#1A331E]">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <label class="block">
+              <span class="text-xs font-bold text-[#1A331E]">Thích (×1)</span>
+              <input id="calc-likes" type="number" min="0" value="100" class="mt-1 w-full min-h-[44px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3.5 py-2 text-base font-bold text-[#1A331E]" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-[#1A331E]">Bình luận (×2)</span>
+              <input id="calc-comments" type="number" min="0" value="20" class="mt-1 w-full min-h-[44px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3.5 py-2 text-base font-bold text-[#1A331E]" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-[#1A331E]">Chia sẻ (×3)</span>
+              <input id="calc-shares" type="number" min="0" value="10" class="mt-1 w-full min-h-[44px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3.5 py-2 text-base font-bold text-[#1A331E]" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-bold text-[#1A331E]">Lưu (×2)</span>
+              <input id="calc-saves" type="number" min="0" value="15" class="mt-1 w-full min-h-[44px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3.5 py-2 text-base font-bold text-[#1A331E]" />
+            </label>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#1A331E] px-5 py-4 text-white">
+            <div>
+              <p class="text-xs text-[#FFF4CC]/75">Phép tính chi tiết</p>
+              <p id="calc-breakdown" class="text-sm sm:text-base font-bold text-[#FFF4CC]">100 + 40 + 30 + 30</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#1FC77A]">ĐIỂM TỔNG KẾT</p>
+              <p id="calc-total" class="font-display text-3xl sm:text-4xl font-extrabold text-[#FFD966]">200 điểm</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRIZES -->
+    <section id="giai-thuong" class="scroll-mt-20 bg-[#224229] py-14 sm:py-20 border-t border-[#F2B705]/25">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FFD966]">2 giải thưởng hấp dẫn cho 2 video điểm cao nhất</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Giải thưởng Giáng Sinh 2026</span></h2>
+          <p class="mt-2 text-sm sm:text-base text-[#FFF4CC]/90">Vinh danh 2 màn trình diễn ấn tượng nhất — người thắng giải có thể chọn quà hiện vật hoặc Voucher tương ứng.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto items-end">
+          <article class="card-cream relative p-6 pt-9 text-center order-2 md:order-1"><div class="medal medal-2" aria-hidden="true">2</div>
+            <img src="assets/prize-2nd-xiaomi.webp" alt="Giải Nhì – Loa Bluetooth Xiaomi" class="mx-auto h-48 w-auto object-contain rounded-xl" onerror="this.style.display='none'" />
+            <p class="mt-4 inline-block rounded-full bg-[#1A331E] px-4 py-1 text-xs font-extrabold text-[#FFD966]">GIẢI NHÌ</p>
+            <h3 class="mt-2 font-display text-2xl font-extrabold text-[#1A331E]">Loa Bluetooth Xiaomi</h3>
+            <p class="mt-1 text-base font-bold text-[#1F7A4C]">hoặc Voucher 500.000đ</p>
+          </article>
+
+          <article class="prize-first rounded-[24px] border-2 border-[#FFD966] bg-gradient-to-b from-[#FFF9E6] to-[#FFF4CC] p-7 pt-10 text-center text-[#1A331E] shadow-2xl order-1 md:order-2"><div class="medal medal-1" aria-hidden="true">1</div>
+            <img src="assets/prize-1st-sony.webp" alt="Giải Nhất – Tai nghe Bluetooth chụp tai Sony" class="mx-auto h-56 w-auto object-contain rounded-xl" onerror="this.style.display='none'" />
+            <p class="mt-4 inline-block rounded-full bg-gradient-to-r from-[#F2B705] to-[#E0A100] px-5 py-1 text-xs font-extrabold text-[#1A331E]">GIẢI NHẤT</p>
+            <h3 class="mt-2 font-display text-3xl font-extrabold text-[#1A331E]">Tai nghe Bluetooth chụp tai Sony</h3>
+            <p class="mt-1 text-lg font-extrabold text-[#1F7A4C]">hoặc Voucher 1.000.000đ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MUSIC, QR & DANCE TUTORIAL -->
+    <section id="nhac-va-nhay" class="scroll-mt-20 bg-[#1A331E] py-14 sm:py-20 border-t border-[#F2B705]/20">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Nhạc &amp; hướng dẫn nhảy</span></h2>
+          <p class="mt-2 text-sm sm:text-base text-[#FFF4CC]/90">Nghe trước giai điệu "Green Christmas" và tập theo video hướng dẫn chuẩn nhịp để ghi điểm ngay từ lần quay đầu tiên.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Audio Player -->
+            <div class="card-cream p-6 space-y-4">
+              <div>
+                <h3 class="font-display text-2xl font-extrabold text-[#1A331E]">Ca khúc "Green Christmas"</h3>
+                <p class="text-xs sm:text-sm text-[#1A331E]/75">Nhạc chính thức Intertu Christmas Dance Challenge 2026 (MP3 · 0:36)</p>
+              </div>
+              <audio controls preload="metadata" class="w-full" src="assets/aistudio/Intertu_Xmas_Dance_Challenge.mp3">
+                Trình duyệt của bạn không hỗ trợ phát âm thanh.
+              </audio>
+              <a href="assets/aistudio/Intertu_Xmas_Dance_Challenge.mp3" target="_blank" rel="noopener" class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#1A331E] px-5 py-2.5 text-sm font-bold text-[#FFD966] hover:bg-[#122515]">
+                Tải nhạc MP3
+              </a>
+            </div>
+
+            <!-- Google Drive QR Card (Inline SVG — hoạt động offline) -->
+            <div class="rounded-3xl border border-[#F2B705]/40 bg-[#122515] p-6 flex flex-col sm:flex-row items-center gap-6">
+              <a href="https://drive.google.com/drive/folders/1XBHMgZU8Kv3bQJdNC8lasJayzv6pg5S-?usp=sharing" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-2xl bg-white p-2.5 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges" class="h-36 w-36" role="img" aria-label="Mã QR Google Drive nhạc và video mẫu">
+                  <path fill="#FFFFFF" d="M0 0h53v53H0z"/>
+                  <path stroke="#1A331E" d="M2 2.5h7m2 0h1m6 0h1m1 0h4m1 0h4m1 0h2m3 0h2m1 0h2m2 0h1m1 0h7M2 3.5h1m5 0h1m1 0h8m1 0h2m2 0h1m2 0h2m1 0h1m3 0h2m1 0h3m1 0h3m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h5m2 0h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m4 0h10m2 0h3m6 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h3m3 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m3 0h1m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h7m1 0h1m1 0h1m1 0h1m3 0h6m3 0h2m1 0h3M4 10.5h1m2 0h5m2 0h3m2 0h1m2 0h1m1 0h5m3 0h2m1 0h1m2 0h4m1 0h1m1 0h5M5 11.5h1m1 0h1m1 0h3m1 0h4m3 0h1m1 0h4m1 0h3m3 0h3m1 0h1m1 0h1m3 0h1m1 0h4M2 12.5h2m4 0h1m1 0h4m3 0h2m1 0h2m1 0h2m1 0h1m3 0h3m3 0h5m1 0h1m1 0h1m1 0h2m2 0h1M2 13.5h1m3 0h1m3 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m7 0h4m1 0h2m1 0h2m1 0h2m1 0h2m2 0h1M2 14.5h2m1 0h1m1 0h4m1 0h1m1 0h3m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h5M2 15.5h1m3 0h2m1 0h3m4 0h2m1 0h4m2 0h2m6 0h2m3 0h2m3 0h1m1 0h2m2 0h2M2 16.5h1m1 0h2m1 0h2m2 0h2m4 0h2m5 0h1m1 0h2m1 0h6m2 0h1m1 0h1m1 0h1m1 0h1m6 0h1M3 17.5h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h3m6 0h1m3 0h3m1 0h2m2 0h1m2 0h1M2 18.5h1m1 0h2m1 0h3m2 0h4m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1M3 19.5h3m4 0h1m1 0h3m3 0h3m7 0h2m1 0h5m1 0h3m3 0h1m1 0h2m1 0h1m1 0h1M4 20.5h3m1 0h7m1 0h4m1 0h1m1 0h3m1 0h2m2 0h1m2 0h2m1 0h2m2 0h2m4 0h2m1 0h1M2 21.5h1m2 0h3m2 0h2m1 0h1m1 0h4m3 0h1m2 0h4m4 0h2m1 0h5m4 0h3m2 0h1M2 22.5h1m1 0h3m1 0h6m1 0h1m3 0h3m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h4m1 0h1M2 23.5h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m2 0h1m3 0h2m2 0h1m1 0h4m1 0h2m2 0h1m2 0h1m1 0h1m3 0h1m2 0h1M3 24.5h1m1 0h8m2 0h1m1 0h2m2 0h8m2 0h1m2 0h1m2 0h3m2 0h5m3 0h1M2 25.5h1m1 0h3m3 0h1m1 0h2m1 0h2m3 0h2m1 0h2m3 0h1m1 0h3m2 0h2m1 0h5m3 0h2M4 26.5h3m1 0h1m1 0h1m1 0h1m3 0h2m3 0h4m1 0h1m1 0h7m3 0h2m1 0h2m1 0h1m1 0h2m2 0h1M4 27.5h3m3 0h2m1 0h2m6 0h1m1 0h2m3 0h2m1 0h1m1 0h3m1 0h3m2 0h1m3 0h2m1 0h1M2 28.5h1m2 0h7m2 0h4m3 0h1m2 0h5m2 0h1m2 0h2m3 0h1m2 0h6m2 0h1M2 29.5h4m1 0h1m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m5 0h1m1 0h2m1 0h7m1 0h1m1 0h3m1 0h1m1 0h1M2 30.5h3m1 0h4m2 0h3m2 0h4m1 0h3m1 0h2m1 0h6m3 0h4m2 0h1m2 0h1m2 0h1M2 31.5h1m2 0h1m1 0h1m2 0h1m4 0h1m2 0h2m1 0h1m1 0h2m2 0h2m1 0h5m4 0h1m2 0h4m2 0h1M2 32.5h1m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h2m3 0h1m3 0h1m1 0h1m2 0h1m3 0h2m1 0h2m1 0h1m2 0h2m1 0h1M2 33.5h3m2 0h1m3 0h2m1 0h2m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3m1 0h4M2 34.5h2m4 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1M5 35.5h3m1 0h2m1 0h1m3 0h1m2 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2M2 36.5h1m1 0h2m1 0h4m1 0h1m1 0h2m1 0h5m2 0h1m1 0h2m1 0h3m3 0h3m4 0h1m1 0h3m3 0h1M2 37.5h1m2 0h2m3 0h1m2 0h2m1 0h1m4 0h1m1 0h3m3 0h2m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1M2 38.5h1m1 0h6m1 0h1m1 0h3m1 0h9m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m3 0h1M3 39.5h1m1 0h1m5 0h2m1 0h1m5 0h2m1 0h2m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1M3 40.5h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h3m1 0h6m2 0h1m6 0h1m1 0h1m1 0h1m1 0h1M3 41.5h3m4 0h1m2 0h1m2 0h7m1 0h2m2 0h1m5 0h1m1 0h3m2 0h1m1 0h1m1 0h2m3 0h1M2 42.5h3m3 0h5m3 0h1m4 0h1m1 0h7m2 0h1m1 0h1m1 0h3m2 0h6m2 0h2M10 43.5h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m3 0h2m2 0h1M2 44.5h7m1 0h2m7 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h5M2 45.5h1m5 0h1m1 0h1m2 0h5m4 0h1m1 0h1m3 0h1m4 0h1m1 0h1m1 0h4m1 0h1m3 0h2m1 0h1M2 46.5h1m1 0h3m1 0h1m3 0h2m3 0h2m1 0h3m1 0h5m1 0h1m1 0h1m1 0h2m2 0h1m2 0h6m3 0h1M2 47.5h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m5 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h4M2 48.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m2 0h3m2 0h2m2 0h1m1 0h3m3 0h1M2 49.5h1m5 0h1m4 0h2m1 0h1m1 0h2m2 0h4m2 0h2m3 0h3m2 0h1m2 0h3m1 0h1m1 0h1M2 50.5h7m2 0h1m1 0h1m2 0h1m2 0h2m1 0h5m2 0h2m1 0h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1"/>
+                </svg>
+              </a>
+              <div class="space-y-2.5 text-center sm:text-left">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#1FC77A]">QUÉT MÃ ĐỂ NHẢY</p>
+                <h3 class="font-display text-2xl font-extrabold text-white">Nhạc và video nhảy mẫu</h3>
+                <p class="text-sm text-[#FFF4CC]/85">Quét mã QR bằng camera điện thoại để mở thư mục Google Drive có nhạc "Green Christmas" và video nhảy mẫu.</p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2.5 pt-1">
+                  <a href="https://drive.google.com/drive/folders/1XBHMgZU8Kv3bQJdNC8lasJayzv6pg5S-?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex min-h-[42px] items-center rounded-xl px-4 py-2 text-xs font-bold">Mở Google Drive</a>
+                  <button id="copy-drive-btn" type="button" class="inline-flex min-h-[42px] items-center rounded-xl border border-[#F2B705]/45 bg-[#1A331E] px-4 py-2 text-xs font-bold text-[#FFF4CC]">Sao chép link</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Tutorial -->
+          <div class="lg:col-span-5">
+            <div class="mx-auto max-w-[320px] overflow-hidden rounded-3xl border-2 border-[#F2B705]/60 bg-[#122515] shadow-2xl">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-[#0F2012] text-xs font-bold text-[#FFD966]">
+                <span>Video mẫu 9:16</span>
+                <span>0:34</span>
+              </div>
+              <video controls playsinline preload="metadata" poster="assets/tutorial-poster.webp" class="w-full aspect-[9/16] bg-black object-cover" src="assets/aistudio/Intertu_Dance_Tutorial_v5_final_1723c2ae.mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+              </video>
+              <div class="flex items-center justify-between gap-2 px-4 py-3 text-xs text-[#FFF4CC]">
+                <span>Quay khung dọc 9:16</span>
+                <a href="assets/aistudio/Intertu_Dance_Tutorial_v5_final_1723c2ae.mp4" target="_blank" rel="noopener" class="font-bold text-[#FFD966] hover:underline">Tải video</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SUBMISSION FORM -->
+    <section id="nop-bai" class="scroll-mt-20 bg-gradient-to-b from-[#1A331E] via-[#214228] to-[#1A331E] py-16 sm:py-20 border-t border-[#F2B705]/25">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFD966]">Gửi bài dự thi</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Nộp link video dự thi</span></h2>
+          <p class="text-sm sm:text-base text-[#FFF4CC]/90 leading-relaxed">
+            Đăng video nhảy <strong class="text-white">Green Christmas</strong> lên TikTok, Facebook hoặc Instagram ở chế độ công khai, sau đó dán link tại đây để Ban Tổ Chức ghi nhận và tính tổng điểm cho bạn.
+          </p>
+          <div class="rounded-2xl border border-[#F2B705]/30 bg-[#142918]/85 p-5 space-y-4 text-sm">
+            <div>
+              <p class="font-bold text-white">Mốc thời gian cần nhớ</p>
+              <p class="mt-1 text-[#FFF4CC]/85">Hạn gửi bài: <strong class="whitespace-nowrap text-[#FFD966]">23h59 · 25/12/2026</strong></p>
+              <p class="text-[#FFF4CC]/85">Hạn chốt điểm: <strong class="whitespace-nowrap text-[#FFD966]">23h59 · 28/12/2026</strong></p>
+            </div>
+            <div class="border-t border-white/10 pt-4">
+              <p class="font-bold text-white">Kiểm tra trước khi gửi</p>
+              <ul class="mt-1.5 space-y-1 text-[#FFF4CC]/85 list-disc pl-4">
+                <li>Video để chế độ công khai và gắn thẻ / cộng tác Intertu Education.</li>
+                <li>Caption đủ 3 hashtag: <span class="font-semibold text-[#FFD966]">#IntertuEducation #IntertuDanceChallenge #LearnSmarterNotHarder</span></li>
+                <li>Đăng nhiều nền tảng? Thêm tối đa 2 link phụ để cộng tổng điểm!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="submission-form" novalidate class="rounded-3xl border-2 border-[#F2B705]/70 bg-[#FFF4CC] p-5 sm:p-8 text-[#1A331E] shadow-2xl space-y-5">
+            <div class="border-b border-[#1A331E]/10 pb-4">
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#1A331E]">Thông tin bài dự thi</h3>
+              <p class="text-xs sm:text-sm text-[#1A331E]/75 mt-0.5">Chỉ mất 30 giây · Không cần đăng nhập tài khoản</p>
+            </div>
+
+            <div id="form-global-error" role="alert" class="hidden-panel rounded-xl border border-[#C92A2A]/35 bg-[#C92A2A]/10 px-4 py-3 text-sm font-semibold text-[#8C1D1D]"></div>
+
+            <!-- Họ và tên / Tên nhóm -->
+            <div>
+              <label for="f-name" class="block text-sm font-bold text-[#1A331E]">Họ và tên / Tên nhóm <span class="text-[#C92A2A]">*</span></label>
+              <input id="f-name" type="text" maxlength="100" required placeholder="VD: Nguyễn Minh Anh hoặc Nhóm Green Stars" class="mt-1.5 block w-full min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-sm sm:text-base text-[#1A331E] focus:border-[#1F7A4C] focus:outline-none" />
+              <p id="err-name" class="hidden-panel mt-1.5 text-xs font-semibold text-[#C92A2A]"></p>
+            </div>
+
+            <!-- Trường -->
+            <div>
+              <label for="f-school" class="block text-sm font-bold text-[#1A331E]">Trường <span class="text-[#C92A2A]">*</span></label>
+              <input id="f-school" type="text" maxlength="120" required placeholder="VD: Trường Quốc tế AIS, BIS, Vinschool..." class="mt-1.5 block w-full min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-sm sm:text-base text-[#1A331E] focus:border-[#1F7A4C] focus:outline-none" />
+              <p id="err-school" class="hidden-panel mt-1.5 text-xs font-semibold text-[#C92A2A]"></p>
+            </div>
+
+            <!-- Học sinh đang theo học tại? -->
+            <fieldset>
+              <legend class="block text-sm font-bold text-[#1A331E]">Học sinh đang theo học tại? <span class="text-[#C92A2A]">*</span></legend>
+              <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-3" id="campus-group">
+                <button type="button" data-campus="36d_luong_dinh_cua" class="campus-btn flex min-h-[54px] flex-col justify-center rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-left text-[#1A331E] transition-all">
+                  <span class="text-xs font-bold uppercase text-[#1F7A4C]">Cơ sở 1</span>
+                  <span class="text-sm font-bold">36D Lương Định Của</span>
+                </button>
+                <button type="button" data-campus="191_nguyen_van_huong" class="campus-btn flex min-h-[54px] flex-col justify-center rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-left text-[#1A331E] transition-all">
+                  <span class="text-xs font-bold uppercase text-[#1F7A4C]">Cơ sở 2</span>
+                  <span class="text-sm font-bold">191 Nguyễn Văn Hưởng</span>
+                </button>
+              </div>
+              <p id="err-campus" class="hidden-panel mt-1.5 text-xs font-semibold text-[#C92A2A]"></p>
+            </fieldset>
+
+            <!-- Hình thức tham gia -->
+            <fieldset>
+              <legend class="block text-sm font-bold text-[#1A331E]">Hình thức tham gia</legend>
+              <div class="mt-1.5 grid grid-cols-2 gap-3">
+                <button type="button" data-type="solo" class="type-btn min-h-[46px] rounded-xl border-2 border-[#1A331E] bg-[#1A331E] px-3 py-2 text-sm font-bold text-[#FFD966]">Cá nhân (Solo)</button>
+                <button type="button" data-type="group" class="type-btn min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3 py-2 text-sm font-bold text-[#1A331E]">Nhóm (2–5 bạn)</button>
+              </div>
+            </fieldset>
+
+            <!-- Nền tảng đăng video -->
+            <fieldset>
+              <legend class="block text-sm font-bold text-[#1A331E]">Nền tảng đăng video</legend>
+              <div class="mt-1.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-platform="tiktok" class="platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1F7A4C] bg-[#1F7A4C] px-2.5 py-2 text-xs sm:text-sm font-bold text-white">TikTok</button>
+                <button type="button" data-platform="facebook" class="platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1A331E]/15 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-[#1A331E]">Facebook</button>
+                <button type="button" data-platform="instagram" class="platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1A331E]/15 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-[#1A331E]">Instagram</button>
+                <button type="button" data-platform="multi" class="platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1A331E]/15 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-[#1A331E]">Đa nền tảng</button>
+              </div>
+            </fieldset>
+
+            <!-- Link bài dự thi chính -->
+            <div>
+              <label for="f-url" class="block text-sm font-bold text-[#1A331E]">Link bài dự thi chính <span class="text-[#C92A2A]">*</span></label>
+              <input id="f-url" type="url" maxlength="500" required placeholder="https://www.tiktok.com/@tenban/video/..." class="mt-1.5 block w-full min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-sm sm:text-base text-[#1A331E] focus:border-[#1F7A4C] focus:outline-none" />
+              <p id="err-url" class="hidden-panel mt-1.5 text-xs font-semibold text-[#C92A2A]"></p>
+            </div>
+
+            <!-- Extra links -->
+            <div class="space-y-3">
+              <div id="extra-urls-container" class="space-y-3"></div>
+              <button id="add-extra-url-btn" type="button" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-dashed border-[#1F7A4C]/60 bg-white/70 px-4 py-2 text-xs sm:text-sm font-bold text-[#1F7A4C] hover:bg-white">
+                + Thêm link nền tảng khác để cộng tổng điểm (tối đa 2)
+              </button>
+            </div>
+
+            <!-- Ghi chú -->
+            <div>
+              <label for="f-note" class="block text-sm font-bold text-[#1A331E]">Ghi chú thêm <span class="font-normal text-[#1A331E]/65">(không bắt buộc)</span></label>
+              <textarea id="f-note" rows="2" maxlength="300" class="mt-1.5 block w-full rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-sm text-[#1A331E] focus:border-[#1F7A4C] focus:outline-none resize-none"></textarea>
+            </div>
+
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+              <label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button id="submit-entry-btn" type="submit" class="btn-gold flex w-full min-h-[52px] items-center justify-center rounded-full px-7 py-3.5 font-display text-lg font-extrabold text-[#1A331E]">
+              Gửi bài dự thi
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DETAILED RULES -->
+    <section id="the-le-chi-tiet" class="scroll-mt-20 bg-[#224229] py-14 sm:py-20 border-t border-[#F2B705]/25">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-sm font-semibold text-[#FFD966]">Đọc kỹ trước khi đăng bài</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="h2-deco">Thể lệ chi tiết</span></h2>
+        </div>
+        <div class="mt-8 space-y-3" id="rules-accordion">
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="true"><span>Thời gian</span><span>▾</span></button>
+            <div class="acc-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Hạn gửi bài: 23h59 ngày 25/12/2026. Hạn chốt điểm: 23h59 ngày 28/12/2026.</div>
+          </div>
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Đối tượng</span><span>▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Học sinh Intertu và các bạn yêu thích nhảy.</div>
+          </div>
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Hình thức</span><span>▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Cá nhân hoặc nhóm tối đa 5 bạn.</div>
+          </div>
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Video dự thi</span><span>▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Đăng công khai, đủ hashtag, để chế độ công khai, gắn thẻ/ cộng tác với Intertu Education.</div>
+          </div>
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Chốt điểm</span><span>▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Intertu chốt số liệu lúc 23h59 ngày 28/12/2026, chỉ tính tương tác thật. Bằng điểm thì video đăng sớm hơn xếp trên.</div>
+          </div>
+          <div class="rounded-[18px] border-2 border-[#F2B705] bg-[#FFF4CC] text-[#1A331E]">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Quyền sử dụng &amp; quy định</span><span>▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-[#1A331E]/15 px-5 py-4 text-sm">Intertu có quyền dùng video dự thi trên kênh của Intertu và loại video vi phạm quy định.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FAQ -->
+    <section id="faq" class="scroll-mt-20 bg-[#1A331E] py-14 sm:py-20 border-t border-[#F2B705]/20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-sm font-semibold text-[#1FC77A]">Giải đáp thắc mắc</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#FFD966]"><span class="h2-deco">Câu hỏi thường gặp</span></h2>
+        </div>
+        <div class="mt-8 space-y-3">
+          <div class="rounded-[18px] border border-[#F2B705]/45 bg-[#2C5234] text-white">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Đăng cả TikTok, Facebook và Instagram thì tính thế nào?</span><span class="text-[#FFD966]">▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-white/15 px-5 py-4 text-sm text-[#FFF4CC]">Intertu khuyến khích các bạn đăng video trên nhiều nền tảng (TikTok, Facebook, Instagram). Điểm số cuối cùng sẽ được cộng dồn tổng điểm tương tác từ tất cả các nền tảng hợp lệ (để chế độ công khai, đủ hashtag và gắn thẻ/cộng tác với Intertu Education).</div>
+          </div>
+          <div class="rounded-[18px] border border-[#F2B705]/45 bg-[#2C5234] text-white">
+            <button type="button" class="acc-btn flex min-h-[52px] w-full items-center justify-between px-5 py-3.5 text-left font-display text-base sm:text-lg font-bold" aria-expanded="false"><span>Khi nào công bố kết quả và nhận quà ở đâu?</span><span class="text-[#FFD966]">▾</span></button>
+            <div class="acc-panel hidden-panel border-t border-white/15 px-5 py-4 text-sm text-[#FFF4CC]">Kết quả sẽ được công bố từ ngày 29/12 đến 31/12/2026 trên các kênh chính thức của Intertu Education. Các bạn đạt giải sẽ nhận thưởng trực tiếp tại các cơ sở của Intertu (36D Lương Định Của hoặc 191 Nguyễn Văn Hưởng, Phường An Khánh, TP.HCM).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: FINAL CTA -->
+    <section class="bg-gradient-to-b from-[#FFD966] via-[#F2B705] to-[#E0A100] py-14 sm:py-16 text-[#1A331E] text-center">
+      <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold">Bật nhạc lên và nhảy thôi!</h2>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="#nop-bai" class="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#1A331E] px-8 py-3.5 font-display text-lg font-extrabold text-[#FFF4CC]">Nộp link bài dự thi</a>
+          <a href="#nhac-va-nhay" class="inline-flex min-h-[50px] items-center justify-center rounded-full border-2 border-[#1A331E]/35 bg-white/35 px-7 py-3 font-display text-base sm:text-lg font-extrabold text-[#1A331E]">Xem nhạc &amp; nhảy mẫu</a>
+        </div>
+        <p class="mt-4 text-sm sm:text-base font-bold">Hạn gửi bài: 23h59 ngày 25/12/2026 · Hạn chốt điểm: 23h59 ngày 28/12/2026</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 10: FOOTER -->
+  <footer class="bg-[#122515] border-t border-[#F2B705]/30 py-10 sm:py-12 text-[#FFF4CC]">
+    <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <img src="assets/logo-intertu-white.png" alt="Intertu Education" class="h-12 w-auto" />
+          <p class="font-display text-xl font-extrabold text-white">Intertu Education - Personal Academic Tutoring</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl border border-white/10 bg-[#1A331E]/80 p-3.5 space-y-1.5">
+              <p><strong class="text-white">Cơ sở 1:</strong> 36D Lương Định Của, Phường An Khánh, TP.HCM</p>
+              <p class="font-semibold text-[#FFD966]">Hotline/Zalo: <a href="tel:0971515265" class="underline">097 1515265</a></p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#1A331E]/80 p-3.5 space-y-1.5">
+              <p><strong class="text-white">Cơ sở 2:</strong> 191 Nguyễn Văn Hưởng, Phường An Khánh, TP.HCM</p>
+              <p class="font-semibold text-[#FFD966]">Hotline/Zalo: <a href="tel:0911179759" class="underline">0911 179 759</a></p>
+            </div>
+          </div>
+          <p><a href="https://ie.edu.vn" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1FC77A] hover:text-[#FFD966]">ie.edu.vn ↗</a></p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="https://www.tiktok.com/@intertu_education" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-xl border border-[#F2B705]/40 bg-[#1A331E] px-4 py-2 text-sm font-semibold hover:text-[#FFD966]">TikTok ↗</a>
+          <a href="https://www.instagram.com/intertu_education" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-xl border border-[#F2B705]/40 bg-[#1A331E] px-4 py-2 text-sm font-semibold hover:text-[#FFD966]">Instagram ↗</a>
+          <a href="https://www.facebook.com/Intertu.edu.vn/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-xl border border-[#F2B705]/40 bg-[#1A331E] px-4 py-2 text-sm font-semibold hover:text-[#FFD966]">Facebook ↗</a>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-5 text-xs text-[#FFF4CC]/75">
+        <p>© Intertu Education. Intertu Christmas Dance Challenge 2026.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUCCESS POPUP MODAL -->
+  <div id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title" class="hidden-panel fixed inset-0 z-50 flex items-center justify-center bg-[#0D1E10]/80 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-3xl border-2 border-[#F2B705] bg-[#FFF4CC] p-6 sm:p-8 text-[#1A331E] shadow-2xl">
+      <button id="close-modal-x" type="button" aria-label="Đóng" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-xl font-bold text-[#1A331E]/70 hover:bg-[#1A331E]/10">×</button>
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A331E] text-3xl font-extrabold text-[#1FC77A] ring-4 ring-[#F2B705]/40">✓</div>
+      <div class="mt-4 text-center">
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1F7A4C]">Intertu Christmas Dance Challenge 2026</p>
+        <h3 id="success-modal-title" class="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold">Nộp bài thi thành công!</h3>
+        <p id="success-modal-greeting" class="mt-2 text-sm sm:text-base text-[#1A331E]/85"></p>
+      </div>
+      <div id="success-modal-summary" class="mt-5 rounded-2xl border border-[#1A331E]/15 bg-white/90 p-4 text-sm space-y-2"></div>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="close-modal-btn" type="button" class="btn-gold flex-1 min-h-[48px] rounded-full px-6 py-3 font-display text-base font-extrabold">Đóng</button>
+        <button id="submit-another-btn" type="button" class="flex-1 min-h-[48px] rounded-full border-2 border-[#1A331E]/25 bg-white px-6 py-3 text-sm font-bold text-[#1A331E]">Nộp thêm bài khác</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JS + FIREBASE FIRESTORE -->
+  <script>
+    // Kết nối Supabase: điền trong file config.js
+    let sbClient = null;
+    function getSupabase() {
+      const cfg = window.INTERTU_CONFIG || {};
+      if (!cfg.SUPABASE_URL || !cfg.SUPABASE_KEY || !window.supabase) return null;
+      if (!sbClient) sbClient = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, { auth: { persistSession: false } });
+      return sbClient;
+    }
+
+    // 1. Live Countdown to 25/12/2026 23:59:59 GMT+7
+    const deadlineMs = Date.parse('2026-12-25T23:59:59+07:00');
+    function updateCountdown() {
+      const diff = Math.max(0, deadlineMs - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Copy Hashtags & Drive Link
+    const HASHTAGS = '#IntertuEducation #IntertuDanceChallenge #LearnSmarterNotHarder';
+    const DRIVE_URL = 'https://drive.google.com/drive/folders/1XBHMgZU8Kv3bQJdNC8lasJayzv6pg5S-?usp=sharing';
+    document.getElementById('copy-hashtags-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(HASHTAGS);
+        document.getElementById('copy-hashtags-status').textContent = 'Đã sao chép đủ 3 hashtag!';
+      } catch {
+        document.getElementById('copy-hashtags-status').textContent = HASHTAGS;
+      }
+    });
+    document.getElementById('copy-drive-btn').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText(DRIVE_URL);
+        e.currentTarget.textContent = 'Đã sao chép link!';
+        setTimeout(() => { e.currentTarget.textContent = 'Sao chép link'; }, 2000);
+      } catch {}
+    });
+
+    // 3. Live Score Calculator
+    const likesEl = document.getElementById('calc-likes');
+    const commentsEl = document.getElementById('calc-comments');
+    const sharesEl = document.getElementById('calc-shares');
+    const savesEl = document.getElementById('calc-saves');
+    function updateScore() {
+      const l = Math.max(0, Number(likesEl.value) || 0);
+      const c = Math.max(0, Number(commentsEl.value) || 0);
+      const sh = Math.max(0, Number(sharesEl.value) || 0);
+      const sv = Math.max(0, Number(savesEl.value) || 0);
+      const total = l + c * 2 + sh * 3 + sv * 2;
+      document.getElementById('calc-breakdown').textContent = `${l} + ${c * 2} + ${sh * 3} + ${sv * 2}`;
+      document.getElementById('calc-total').textContent = `${total.toLocaleString('vi-VN')} điểm`;
+    }
+    [likesEl, commentsEl, sharesEl, savesEl].forEach((el) => el.addEventListener('input', updateScore));
+    document.getElementById('calc-sample').addEventListener('click', () => {
+      likesEl.value = 100; commentsEl.value = 20; sharesEl.value = 10; savesEl.value = 15; updateScore();
+    });
+    document.getElementById('calc-reset').addEventListener('click', () => {
+      likesEl.value = 0; commentsEl.value = 0; sharesEl.value = 0; savesEl.value = 0; updateScore();
+    });
+
+    // 4. Accordions
+    document.querySelectorAll('.acc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const open = !panel.classList.contains('hidden-panel');
+        panel.classList.toggle('hidden-panel', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        if (!open) {
+          // Vừa mở: tự cuộn để nội dung vừa mở hiện đủ, tránh bị thanh menu cố định che
+          requestAnimationFrame(() => {
+            const headerH = 64, gap = 16;
+            const b = btn.getBoundingClientRect();
+            const p = panel.getBoundingClientRect();
+            const hiddenAbove = b.top < headerH + gap;
+            const hiddenBelow = p.bottom > window.innerHeight - gap;
+            if (hiddenAbove || hiddenBelow) {
+              const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: window.scrollY + b.top - headerH - gap, behavior: reduce ? 'auto' : 'smooth' });
+            }
+          });
+        }
+      });
+    });
+
+    // 5. Submission Form State & Validation
+    let selectedCampus = '';
+    let selectedType = 'solo';
+    let selectedPlatform = 'tiktok';
+    const extraContainer = document.getElementById('extra-urls-container');
+    const addExtraBtn = document.getElementById('add-extra-url-btn');
+
+    function setCampus(val) {
+      selectedCampus = val;
+      document.querySelectorAll('.campus-btn').forEach((b) => {
+        const active = b.dataset.campus === val;
+        b.className = active
+          ? 'campus-btn flex min-h-[54px] flex-col justify-center rounded-xl border-2 border-[#1A331E] bg-[#1A331E] px-4 py-2.5 text-left text-white shadow-sm'
+          : 'campus-btn flex min-h-[54px] flex-col justify-center rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2.5 text-left text-[#1A331E]';
+        b.firstElementChild.className = active ? 'text-xs font-bold uppercase text-[#FFD966]' : 'text-xs font-bold uppercase text-[#1F7A4C]';
+      });
+      hideErr('err-campus');
+    }
+    document.querySelectorAll('.campus-btn').forEach((b) => b.addEventListener('click', () => setCampus(b.dataset.campus)));
+
+    function setType(val) {
+      selectedType = val;
+      document.querySelectorAll('.type-btn').forEach((b) => {
+        const active = b.dataset.type === val;
+        b.className = active
+          ? 'type-btn min-h-[46px] rounded-xl border-2 border-[#1A331E] bg-[#1A331E] px-3 py-2 text-sm font-bold text-[#FFD966]'
+          : 'type-btn min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-3 py-2 text-sm font-bold text-[#1A331E]';
+      });
+    }
+    document.querySelectorAll('.type-btn').forEach((b) => b.addEventListener('click', () => setType(b.dataset.type)));
+
+    function setPlatform(val) {
+      selectedPlatform = val;
+      document.querySelectorAll('.platform-btn').forEach((b) => {
+        const active = b.dataset.platform === val;
+        b.className = active
+          ? 'platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1F7A4C] bg-[#1F7A4C] px-2.5 py-2 text-xs sm:text-sm font-bold text-white'
+          : 'platform-btn min-h-[44px] whitespace-nowrap rounded-xl border-2 border-[#1A331E]/15 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-[#1A331E]';
+      });
+    }
+    document.querySelectorAll('.platform-btn').forEach((b) => b.addEventListener('click', () => setPlatform(b.dataset.platform)));
+
+    addExtraBtn.addEventListener('click', () => {
+      if (extraContainer.children.length >= 2) return;
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2';
+      row.innerHTML = `<input type="url" maxlength="500" placeholder="https://www.instagram.com/reel/..." class="extra-url-input block w-full min-h-[46px] rounded-xl border-2 border-[#1A331E]/15 bg-white px-4 py-2 text-sm text-[#1A331E] focus:border-[#1F7A4C] focus:outline-none" />
+        <button type="button" class="remove-extra h-[46px] w-[46px] shrink-0 rounded-xl border-2 border-[#1A331E]/15 bg-white font-bold text-[#C92A2A]">×</button>`;
+      row.querySelector('.remove-extra').addEventListener('click', () => {
+        row.remove();
+        addExtraBtn.classList.remove('hidden-panel');
+      });
+      extraContainer.appendChild(row);
+      setPlatform('multi');
+      if (extraContainer.children.length >= 2) addExtraBtn.classList.add('hidden-panel');
+    });
+
+    function showErr(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.classList.remove('hidden-panel'); }
+    function hideErr(id) { document.getElementById(id).classList.add('hidden-panel'); }
+
+    function normalizeUrl(raw) {
+      const t = raw.trim();
+      if (!t) return '';
+      if (/^http:\/\//i.test(t)) return 'https://' + t.slice(7);
+      if (/^https:\/\//i.test(t)) return 'https://' + t.slice(8);
+      if (/^[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+(\/[^\s]*)?$/.test(t)) return 'https://' + t;
+      return t;
+    }
+    function isValidHttpsUrl(url) {
+      if (url.length < 10 || url.length > 500 || !/^https:\/\/[^\s]+$/.test(url)) return false;
+      try { const u = new URL(url); return u.protocol === 'https:' && u.hostname.includes('.'); } catch { return false; }
+    }
+    const campusLabel = (c) => c === '36d_luong_dinh_cua' ? 'Cơ sở 1: 36D Lương Định Của' : 'Cơ sở 2: 191 Nguyễn Văn Hưởng';
+
+    const modal = document.getElementById('success-modal');
+    function closeModal(focusName = false) {
+      modal.classList.add('hidden-panel');
+      if (focusName) document.getElementById('f-name').focus();
+    }
+    document.getElementById('close-modal-x').addEventListener('click', () => closeModal(false));
+    document.getElementById('close-modal-btn').addEventListener('click', () => closeModal(false));
+    document.getElementById('submit-another-btn').addEventListener('click', () => closeModal(true));
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(false); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(false); });
+
+    document.getElementById('submission-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ['form-global-error', 'err-name', 'err-school', 'err-campus', 'err-url'].forEach(hideErr);
+
+      const participantName = document.getElementById('f-name').value.trim();
+      const school = document.getElementById('f-school').value.trim();
+      const videoUrl = normalizeUrl(document.getElementById('f-url').value);
+      const note = document.getElementById('f-note').value.trim();
+      const extraUrls = Array.from(document.querySelectorAll('.extra-url-input'))
+        .map((i) => normalizeUrl(i.value))
+        .filter(Boolean);
+
+      let hasError = false;
+      if (participantName.length < 2) { showErr('err-name', 'Vui lòng nhập họ tên hoặc tên nhóm (tối thiểu 2 ký tự).'); hasError = true; }
+      if (school.length < 2) { showErr('err-school', 'Vui lòng nhập tên trường học sinh đang theo học.'); hasError = true; }
+      if (!selectedCampus) { showErr('err-campus', 'Vui lòng chọn cơ sở Intertu học sinh đang theo học.'); hasError = true; }
+      if (!isValidHttpsUrl(videoUrl)) { showErr('err-url', 'Link video chưa hợp lệ (cần bắt đầu bằng https://).'); hasError = true; }
+      if (extraUrls.some((u) => !isValidHttpsUrl(u))) { showErr('form-global-error', 'Một trong các link nền tảng phụ chưa hợp lệ (cần bắt đầu bằng https://).'); hasError = true; }
+      if (hasError) return;
+
+      const btn = document.getElementById('submit-entry-btn');
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi bài dự thi...';
+
+      const payload = {
+        participantName,
+        school,
+        campus: selectedCampus,
+        participationType: selectedType,
+        platform: extraUrls.length > 0 ? 'multi' : selectedPlatform,
+        videoUrl,
+        status: 'submitted',
+        ...(extraUrls.length > 0 ? { extraUrls } : {}),
+        ...(note ? { note } : {}),
+      };
+
+      try {
+        const honey = document.getElementById('f-website');
+        if (!(honey && honey.value)) {
+          const sb = getSupabase();
+          if (!sb) {
+            showErr('form-global-error', 'Bản xem thử: biểu mẫu chỉ gửi được trên website chính thức của cuộc thi.');
+            return;
+          }
+          const { error } = await sb.from('dance_submissions').insert({
+            participant_name: payload.participantName,
+            school: payload.school,
+            campus: payload.campus,
+            participation_type: payload.participationType,
+            platform: payload.platform,
+            video_url: payload.videoUrl,
+            extra_urls: payload.extraUrls || [],
+            note: payload.note || null,
+          });
+          if (error) {
+            if (error.code === '23505') showErr('form-global-error', 'Link video này đã được gửi trước đó. Nếu cần sửa thông tin, bạn nhắn fanpage Intertu nhé.');
+            else if (error.code === '42501') showErr('form-global-error', 'Cổng nộp bài đã đóng (hạn chót 23h59 ngày 25/12/2026).');
+            else if (error.code === '23514') showErr('form-global-error', 'Thông tin chưa hợp lệ, bạn kiểm tra lại họ tên, trường và link video (bắt đầu bằng https://).');
+            else showErr('form-global-error', 'Không thể gửi bài lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.');
+            return;
+          }
+        }
+        document.getElementById('success-modal-greeting').textContent = `Cảm ơn ${participantName} đã gửi bài dự thi. Ban Tổ Chức Intertu Education đã ghi nhận link video của bạn!`;
+        const summaryEl = document.getElementById('success-modal-summary');
+        summaryEl.textContent = '';
+
+        const makeRow = (label, value) => {
+          const row = document.createElement('div');
+          row.className = 'flex justify-between gap-2 border-b border-[#1A331E]/10 pb-2';
+          const l = document.createElement('span');
+          l.className = 'text-[#1A331E]/70 font-semibold';
+          l.textContent = label;
+          const v = document.createElement('span');
+          v.className = 'font-bold text-right';
+          v.textContent = value;
+          row.append(l, v);
+          return row;
+        };
+
+        summaryEl.append(
+          makeRow('Trường:', school),
+          makeRow('Cơ sở:', campusLabel(selectedCampus)),
+        );
+
+        const linksWrap = document.createElement('div');
+        const linksTitle = document.createElement('p');
+        linksTitle.className = 'font-semibold text-[#1A331E]/70 mb-1';
+        linksTitle.textContent = 'Link đã ghi nhận:';
+        const ul = document.createElement('ul');
+        ul.className = 'space-y-1';
+        [videoUrl, ...extraUrls].forEach((u) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = u;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'font-semibold text-[#1F7A4C] underline break-all';
+          a.textContent = u;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        linksWrap.append(linksTitle, ul);
+        summaryEl.appendChild(linksWrap);
+
+        const noteP = document.createElement('p');
+        noteP.className = 'border-t border-[#1A331E]/10 pt-2 text-xs text-[#1A331E]/75';
+        noteP.textContent = 'Hãy giữ video công khai đến 23h59 ngày 28/12/2026. Kết quả công bố vào 29–31/12/2026.';
+        summaryEl.appendChild(noteP);
+        modal.classList.remove('hidden-panel');
+
+        // Reset form
+        e.target.reset();
+        setCampus('');
+        setType('solo');
+        setPlatform('tiktok');
+        extraContainer.innerHTML = '';
+        addExtraBtn.classList.remove('hidden-panel');
+      } catch (err) {
+        console.error(err);
+        showErr('form-global-error', 'Không thể gửi bài lúc này. Vui lòng kiểm tra kết nối mạng và thử lại.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gửi bài dự thi';
+      }
+    });
+  </script>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button id="music-fab" type="button" aria-label="Bật nhạc Green Christmas"><span class="disc" aria-hidden="true"></span><span class="label">Bật nhạc</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Pháo giấy
+    const cc = document.getElementById('confetti'), cx = cc.getContext('2d');
+    let bits = [], running = false;
+    function csize() { cc.width = innerWidth; cc.height = innerHeight; }
+    csize(); addEventListener('resize', csize);
+    const cols = ['#FFD966', '#F2B705', '#FFF4CC', '#E0A100', '#FFFFFF'];
+    window.fxConfetti = function (x, y, n) {
+      if (reduce) return;
+      for (let i = 0; i < (n || 70); i++) {
+        const a = Math.random() * Math.PI * 2, v = Math.random() * 9 + 4;
+        bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, g: .32, w: Math.random() * 8 + 5, h: Math.random() * 5 + 3, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35, c: cols[i % cols.length], life: 90 + Math.random() * 40 });
+      }
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    };
+    function draw() {
+      cx.clearRect(0, 0, cc.width, cc.height);
+      bits = bits.filter(b => b.life-- > 0 && b.y < cc.height + 20);
+      for (const b of bits) {
+        b.vy += b.g; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = Math.min(1, b.life / 30); cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); cx.restore();
+      }
+      if (bits.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0, 0, cc.width, cc.height); }
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('.btn-gold, #music-fab');
+      if (t) { const r = t.getBoundingClientRect(); fxConfetti(r.left + r.width / 2, r.top + r.height / 2, 34); }
+    });
+    // Hiện dần khi cuộn
+    const els = document.querySelectorAll('main > section[id] .mx-auto > *, .card-cream, .prize-first');
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+      els.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = ((i % 3) * 80) + 'ms'; io.observe(el); });
+    }
+    // Đếm ngược: hiệu ứng lật số
+    ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      let last = el.textContent;
+      new MutationObserver(() => { if (el.textContent !== last) { last = el.textContent; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    // Menu điện thoại
+    const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+    if (mb && mm) {
+      const setM = o => { mm.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Đóng menu' : 'Mở menu'); };
+      mb.addEventListener('click', e => { e.stopPropagation(); setM(!mm.classList.contains('open')); });
+      mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+      document.addEventListener('click', e => { if (!e.target.closest('#mobile-menu')) setM(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setM(false); });
+    }
+    // Nút bật nhạc nổi
+    const fab = document.getElementById('music-fab');
+    const au = document.querySelector('#nhac-va-nhay audio');
+    if (fab && au) {
+      const sync = () => { const on = !au.paused; fab.classList.toggle('playing', on); fab.querySelector('.label').textContent = on ? 'Đang phát' : 'Bật nhạc'; fab.setAttribute('aria-label', on ? 'Tắt nhạc' : 'Bật nhạc Green Christmas'); };
+      fab.addEventListener('click', () => { if (au.paused) { au.loop = true; au.play().catch(() => {}); } else au.pause(); });
+      au.addEventListener('play', sync); au.addEventListener('pause', sync);
+    }
+  })();
+  </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
